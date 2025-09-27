@@ -1,16 +1,16 @@
 import { removeComment } from './session';
 import { ROLE } from '../constants';
 
-export const createSession = (roleID) => {
+export const createSession = (roleId) => {
 	const session = {
 		logout() {
-			Object.keys(session).forEach((keys) => {
+			Object.keys(session).forEach((key) => {
 				delete session[key];
 			});
 		},
 	};
 
-	switch (roleID) {
+	switch (roleId) {
 		case ROLE.ADMIN: {
 			session.removeComment = removeComment;
 			break;
